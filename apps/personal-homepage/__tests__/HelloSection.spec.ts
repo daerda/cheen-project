@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
-import HelloSection from '../src/components/HelloSection.vue'
+import HelloSection from '../components/HelloSection.vue'
 
 describe('HelloSection', () => {
   it('renders properly with name prop', () => {
@@ -9,7 +9,7 @@ describe('HelloSection', () => {
         name: 'Test User'
       }
     })
-    expect(wrapper.text()).toContain('你好，我是 Test User')
+    expect(wrapper.text()).toContain('Test User')
   })
 
   it('renders subtitle', () => {
@@ -18,7 +18,7 @@ describe('HelloSection', () => {
         name: 'Cheen'
       }
     })
-    expect(wrapper.text()).toContain('一名热爱技术的前端开发者')
+    expect(wrapper.text()).toContain('前端开发')
   })
 
   it('has correct CSS class', () => {

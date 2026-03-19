@@ -1,12 +1,12 @@
 <template>
-  <div class="about">
+  <div class="contact">
     <h1>联系我</h1>
     <p>这里是联系页面的内容...</p>
   </div>
 </template>
 
 <style scoped>
-.about {
+.contact {
   padding: 2rem;
   text-align: center;
 }

@@ -4,11 +4,14 @@
  * 提供全局布局和导航
  */
 
+// 导入共享包 CSS（monorepo workspace）
+import '@cheen/shared/styles/variables.css'
+import '@cheen/shared/styles/iconfont.css'
+
 // 2. Vue API
 import { computed, ref, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
 
-// 6. 逻辑组织
+// 3. 使用 Nuxt 的 useRoute
 const route = useRoute()
 const currentRoute = computed<string>(() => route.path)
 
@@ -51,14 +54,14 @@ console.log(currentRoute.value)
   <div class="homepage">
     <header class="header">
       <nav class="nav">
-        <!-- 使用 kebab-case -->
-        <router-link to="/" class="logo">Cheen</router-link>
+        <!-- NuxtLink 替代 router-link -->
+        <NuxtLink to="/" class="logo">Cheen</NuxtLink>
         <div class="nav-right">
           <div class="nav-links">
-            <router-link to="/">首页</router-link>
-            <router-link to="/about">关于我</router-link>
-            <!-- <router-link to="/projects">项目</router-link> -->
-            <router-link to="/tilt">3D 效果</router-link>
+            <NuxtLink to="/">首页</NuxtLink>
+            <NuxtLink to="/about">关于我</NuxtLink>
+            <!-- <NuxtLink to="/projects">项目</NuxtLink> -->
+            <NuxtLink to="/tilt">3D 效果</NuxtLink>
           </div>
           <!-- 主题切换按钮 -->
           <button class="theme-toggle" @click="toggleTheme" :title="isDark ? '切换到亮色模式' : '切换到暗色模式'">
@@ -70,7 +73,8 @@ console.log(currentRoute.value)
     </header>
     
     <main class="main">
-      <router-view />
+      <!-- NuxtPage 替代 router-view -->
+      <NuxtPage />
     </main>
     
     <footer class="footer">
@@ -79,7 +83,8 @@ console.log(currentRoute.value)
   </div>
 </template>
 
-<style scoped>
+<style>
+/* 全局样式 */
 .homepage {
   min-height: 100vh;
   display: flex;

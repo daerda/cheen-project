@@ -4,17 +4,17 @@
  * 展示个人介绍和技能列表
  */
 
-// import type { Skill } from '@cheen/types'
-
 import { ref } from 'vue'
-
 import { TiltCard } from '@cheen/ui'
 
-// 本地组件
-import HelloSection from '@/components/HelloSection.vue'
-// import SkillCard from '@/components/SkillCard.vue'
-import { useRouter } from 'vue-router'
-const router = useRouter()
+// 本地组件 - Nuxt 自动导入
+// import HelloSection from '~/components/HelloSection.vue'
+
+// Nuxt 使用 navigateTo 进行导航
+const toAbout = () => {
+  navigateTo('/about')
+}
+
 // 5. 类型定义
 interface GitHubProject {
   name: string
@@ -25,13 +25,6 @@ interface GitHubProject {
 }
 
 // 6. 逻辑组织
-// const skills = ref<Skill[]>([
-//   { name: 'Vue.js', level: 90, color: '#42b883' },
-//   { name: 'TypeScript', level: 85, color: '#3178c6' },
-//   { name: 'Vite', level: 80, color: '#646cff' },
-//   { name: 'Node.js', level: 75, color: '#339933' }
-// ])
-
 const githubProjects = ref<GitHubProject[]>([
   {
     name: '个人主页（本项目）',
@@ -77,16 +70,12 @@ const scrollToProjects = () => {
 const openGitHub = (url: string) => {
   window.open(url, '_blank')
 }
-
-const toAbout = () => {
-  router.push('/about')
-}
 </script>
 
 <template>
   <div class="home">
-    <!-- 使用 kebab-case -->
-    <hello-section name="Cheen" @view-projects="scrollToProjects" @about="toAbout"/>
+    <!-- 使用 kebab-case - Nuxt 自动导入组件 -->
+    <HelloSection name="Cheen" @view-projects="scrollToProjects" @about="toAbout"/>
 
     <section ref="projectsSectionRef" class="projects-section">
       <h2><i class="iconfont icon-github" style="font-size: 1.8rem;">&#xe885;</i> GitHub 项目</h2>

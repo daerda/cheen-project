@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
-import SkillCard from '../src/components/SkillCard.vue'
+import SkillCard from '../components/SkillCard.vue'
 
 describe('SkillCard', () => {
   it('renders skill name correctly', () => {
